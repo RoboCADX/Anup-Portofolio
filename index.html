@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+    <link rel="preload" href="/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/cad/portrait.png" as="image" fetchpriority="high" />
+    <link rel="canonical" href="https://anup-kumar-singh-portfolio.vercel.app/" />
+    <meta name="author" content="Anup Kumar Singh" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://anup-kumar-singh-portfolio.vercel.app/" />
+    <meta property="og:title" content="Anup Kumar Singh | CAD Design &amp; Robotics" />
+    <meta property="og:description" content="Explore my robotics projects, interactive 3D models and downloadable STEP designs." />
+    <meta property="og:image" content="https://anup-kumar-singh-portfolio.vercel.app/cad/portrait.png" />
+    <meta property="og:image:alt" content="Anup Kumar Singh" />
+    <meta name="twitter:card" content="summary" />
+    <script>
+      try {
+        const {mode,color}=JSON.parse(localStorage.getItem('portfolio-theme')||'{}')
+        const root=document.documentElement
+        if(['Light','Dark','System'].includes(mode)) root.dataset.mode=mode
+        if(['Blue','Violet','Teal','Amber'].includes(color)) root.dataset.color=color
+      } catch {}
+    </script>
+    <meta name="description" content="Anup Kumar Singh, mechanical engineering student at Marwadi University. Explore CAD models, robotics projects and vehicle design experience." />
+    <title>Anup Kumar Singh | CAD Design &amp; Robotics</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Anup Kumar Singh studies mechanical engineering and robotics at Marwadi University. <a href="/Anup_Kumar_Singh_Public_Resume.pdf">Download résumé</a>.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

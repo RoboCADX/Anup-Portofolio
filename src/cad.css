@@ -1,0 +1,58 @@
+#cad {border-top:1px solid var(--border)}
+.cad-head,.cad-file{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.cad-head{margin-bottom:36px}
+.cad-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cad-tile{border:1px solid var(--border);border-radius:16px;position:relative;transition:.2s}
+.cad-tile:hover{border-color:#a1bdf7;box-shadow:0 14px 42px #163e8814}
+.cad-show{width:100%;text-align:left;display:block;border-radius:inherit}
+.cad-image{position:relative;overflow:hidden;display:grid;place-items:center;height:clamp(200px,16vw,265px);background:white;border-bottom:1px solid var(--border);border-radius:16px 16px 0 0}
+.cad-image img{position:absolute;width:100%;height:100%;object-fit:contain;transition:transform .25s}
+.cad-tile .cad-image img{transform:scale(1.15)}
+.cad-show:hover img{transform:scale(1.22)}
+.cad-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--mist);color:var(--blue);font-weight:700}
+.cad-placeholder{width:100%;height:100%;font:14px Mono,monospace}
+.cad-caption{display:grid;padding:18px 65px 18px 20px;gap:6px;overflow-wrap:anywhere}
+.cad-caption strong{font-size:19px;letter-spacing:-.035em;font-weight:800}
+.cad-caption span{color:var(--text);font:12px Mono,monospace}
+.cad-download{display:grid;place-items:center;height:40px;width:40px;border-radius:10px;background:#eef4ff;color:var(--blue)}
+.cad-tile .cad-download{position:absolute;right:16px;bottom:21px}
+.cad-download:hover{background:var(--blue);color:white}
+.cad-detail{width:min(92%,940px);overflow-wrap:anywhere}
+.cad-detail .cad-image{height:min(44vw,47vh,450px);min-height:175px}
+.cad-detail .dismiss,.cad-upload .dismiss{font-size:24px;line-height:1;border:1px solid var(--border)}
+.cad-upload form{padding:34px}
+.cad-upload fieldset{border:0;min-width:0;margin:0;padding:0}
+.cad-upload label{display:grid;gap:8px;font-size:14px;font-weight:750;margin-top:18px}
+.cad-upload input{font:14px Manrope,Arial;width:100%;min-width:0;border:1px solid #bac9e4;border-radius:8px;padding:12px;background:var(--mist);color:var(--ink)}
+.cad-upload input::file-selector-button{background:#dce9ff;border:none;border-radius:6px;padding:8px 12px;color:#174ab9;margin-right:10px;font-weight:700;cursor:pointer}
+.cad-upload p{font-size:14px;margin-top:8px;line-height:1.5;overflow-wrap:anywhere}
+.cad-upload fieldset p{font-size:13px}
+.cad-upload .button{margin-top:22px;width:100%}
+.cad-upload [role=alert],#cad>p[role=alert]{color:#a42525}
+#cad button:disabled{cursor:default;opacity:.6;transform:none}
+#cad p[role=status]{color:#06704d;margin-bottom:14px}
+@media(max-width:980px){
+  .cad-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+}
+@media(max-width:740px){
+  .cad-head{margin-bottom:24px}
+  .cad-head .button{height:42px;gap:6px;font-size:12px}
+  .cad-head h2{font-size:30px}
+  .cad-upload form{padding:23px}
+}
+@media(max-width:590px){
+  .cad-grid{grid-template-columns:minmax(0,1fr)}
+}
+.cad-controls{display:flex;align-items:center;gap:18px;font-size:14px;font-weight:700}
+.cad-controls .outline{font-size:14px;height:42px}
+.cad-controls .cad-upload p{font-weight:500}
+.cad-upload input[type=password]{font-family:monospace}
+
+.cad-cover,.step-view{position:relative}
+.step-view{height:clamp(235px,50vh,510px);background:var(--mist);display:grid;place-items:center}
+.step-view canvas{position:absolute;width:100%;height:100%;inset:0;cursor:grab;touch-action:none}
+.step-view canvas:active{cursor:grabbing}
+.step-view p{text-align:center;padding:24px}
+.show-3d,.step-controls{position:absolute;left:16px;bottom:12px;display:flex;gap:8px}
+.show-3d,.step-controls button{background:var(--solid);border-radius:9px;color:#fff;font-size:14px;font-weight:700;padding:10px 16px}
+.step-controls button+button{background:var(--panel);color:var(--ink);border:1px solid var(--border)}

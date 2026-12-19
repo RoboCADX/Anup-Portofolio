@@ -1,0 +1,67 @@
+# Dependencies and generated output
+node_modules/
+dist/
+dist-ssr/
+coverage/
+.vite/
+.vercel/
+*.tsbuildinfo
+
+# Personal environment, keys and local authentication
+.env
+.env.*
+*.local
+*.pem
+*.pfx
+*.key
+*.p12
+*.token
+*.log
+**/cad-owner.json
+**/.upload-*/
+static/cad/portrait.png.*
+
+# Local tools, archives, editors and operating system files
+.local-tools/
+.vscode/
+.idea/
+node-v*-win-*/
+*.zip
+*.7z
+Thumbs.db
+.DS_Store
+~$*
+*.swp
+
+# Dormant starter project and unrelated personal documents
+/public/
+/src/assets/
+/src/components/
+/src/constants/
+/src/hoc/
+/src/utils/
+/src/ArmViewer.jsx
+/src/art.js
+/src/model.js
+/src/styles.js
+/*.pdf
+/static/Anup_Kumar_Singh_Resume.pdf
+/tools/preview.ps1
+/tailwind.config.cjs
+/.npmrc
+
+# The gallery only publishes reviewed exchange files, previews and metadata.
+*.sldprt
+*.sldasm
+*.slddrw
+*.SLDPRT
+*.SLDASM
+*.SLDDRW
+*.STEP
+*.STP
+*.step
+*.stp
+!static/cad/*/model.step
+!static/cad/*/model.stp
+
+/postcss.config.cjs
