@@ -31,7 +31,7 @@ h1 span,.copy h2 span{color:var(--blue)}
 .copy h2 span{margin:0 .21em;font-weight:600}
 p{color:var(--text);font-weight:500;line-height:1.72}
 .copy p{font-size:clamp(16px,1.24vw,18px);max-width:29em;text-wrap:pretty;margin:15px 6% 0 0}
-.actions{gap:15px;margin-top:31px}
+.actions{flex-wrap:wrap;gap:15px;margin-top:31px}
 .primary{background:var(--blue);color:white;box-shadow:0 5px 12px #1352cf20}
 .outline{background:#ffffff9e;border:1px solid #bfcde2;gap:10px}
 .button:hover{transform:translateY(-2px)}

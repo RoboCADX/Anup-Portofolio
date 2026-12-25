@@ -45,7 +45,6 @@ Thumbs.db
 /src/model.js
 /src/styles.js
 /*.pdf
-/static/Anup_Kumar_Singh_Resume.pdf
 /tools/preview.ps1
 /tailwind.config.cjs
 /.npmrc

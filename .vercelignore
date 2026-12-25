@@ -23,7 +23,6 @@ node-v*-win-*
 *.log
 /*.pdf
 *Resume.pdf.bak
-static/Anup_Kumar_Singh_Resume.pdf
 *.pem
 *.key
 *.pfx

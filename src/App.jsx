@@ -7,7 +7,7 @@ const links = {
   email: 'anup.singh125278@marwadiuniversity.ac.in',
   github: 'https://github.com/RoboCADX',
   linkedin: 'https://www.linkedin.com/in/anup-kumar-singh-8816a6342/',
-  resume: '/Anup_Kumar_Singh_Public_Resume.pdf',
+  resume: '/Anup_Kumar_Singh_Resume.pdf',
   tutor: 'https://6-axis-robotics-arm-tutor-vxcicxn5u4oakcsxd4u5nf.streamlit.app/'
 }
 const paths = {
@@ -68,7 +68,10 @@ function Socials(){
   </div>
 }
 function Resume(){
-  return <a className="button outline" href={links.resume} download="Anup_Kumar_Singh_Resume.pdf"><Icon name="download" size={18}/>Download Resume</a>
+  return <>
+    <a className="button outline" href={links.resume} target="_blank" rel="noopener noreferrer">View Resume <Icon name="upRight" size={18}/></a>
+    <a className="button outline" href={links.resume} download="Anup_Kumar_Singh_Resume.pdf"><Icon name="download" size={18}/>Download Resume</a>
+  </>
 }
 function Hero(){
   return <section className="hero" id="home">
