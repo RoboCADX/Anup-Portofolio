@@ -6,5 +6,8 @@
   "title": "Belt Drive",
   "size": 9231643,
   "added": 1797623483684,
-  "hasPreview": true
+  "hasPreview": true,
+  "software": "SolidWorks 2026",
+  "description": "A belt links the pulleys to transfer rotation between shafts.",
+  "download": true
 }

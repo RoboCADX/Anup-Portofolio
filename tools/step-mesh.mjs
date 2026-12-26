@@ -7,7 +7,10 @@ import {isAP214} from './ap214.mjs'
 
 let kernel
 export async function stepToGLB(file,id){
-  const bytes=await readFile(file)
+  return convertStep(await readFile(file),id)
+}
+
+export async function convertStep(bytes,id){
   if(createHash('sha256').update(bytes).digest('hex')!==id || !isAP214(bytes))
     throw Error('STEP validation failed for '+id)
   const occt=await (kernel??=initOpenCascade())

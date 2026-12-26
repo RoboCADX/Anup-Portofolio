@@ -10,7 +10,7 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "owner": "node tools/set-password.mjs"
+    "test": "node --test tests/portfolio.test.mjs"
   },
   "dependencies": {
     "react": "18.3.1",

@@ -1,8 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import Contact from './Contact'
+import Certificates from './Certificates'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import Portrait from './Portrait'
 import Appearance from './Appearance'
 import CadGallery from './CadGallery'
 
+const Admin=lazy(()=>import('./Admin'))
 const links = {
   email: 'anup.singh125278@marwadiuniversity.ac.in',
   github: 'https://github.com/RoboCADX',
@@ -30,7 +33,7 @@ const paths = {
 function Icon({name,size=20}){
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]}/></svg>
 }
-const sections=['Home','About','Projects','CAD','Skills','Education','Contact']
+const sections=['About','Education','Skills','Projects','CAD','Certificates','Contact']
 function Header(){
   const [open,setOpen]=useState(false)
   const [active,setActive]=useState('home')
@@ -41,9 +44,11 @@ function Header(){
         setActive('contact')
         return
       }
-      const current=items.filter(item=>item.getBoundingClientRect().top<=window.innerHeight*.36).pop()
+      const current=items.filter(item=>item.getBoundingClientRect().top<=Math.min(160,window.innerHeight*.36)).pop()
       setActive(current?.id || 'home')
     }
+    const target=items.find(item=>'#'+item.id===location.hash)
+    target?.scrollIntoView({behavior:'instant'})
     update()
     window.addEventListener('scroll',update,{passive:true})
     return ()=>window.removeEventListener('scroll',update)
@@ -55,7 +60,7 @@ function Header(){
         <a key={s} href={'#'+s.toLowerCase()} aria-current={active===s.toLowerCase()?'location':undefined}>{s==='CAD'?'CAD Models':s}</a>
       )}</nav>
       <div className="header-tools"><Appearance closeNav={()=>setOpen(false)}/>
-      <a className="button contact" href="#contact">Get in touch <Icon name="upRight" size={17}/></a></div>
+      <a className="button resume" href={links.resume} download>Résumé <Icon name="download" size={16}/></a></div>
       <button className="menu" aria-label={open?'Close menu':'Open menu'} aria-expanded={open} aria-controls="nav" onClick={()=>setOpen(!open)}><Icon name={open?'close':'menu'} size={25}/></button>
     </div>
   </header>
@@ -67,12 +72,6 @@ function Socials(){
     <a aria-label="Email Anup" href={'mailto:'+links.email}><Icon name="mail" size={21}/></a>
   </div>
 }
-function Resume(){
-  return <>
-    <a className="button outline" href={links.resume} target="_blank" rel="noopener noreferrer">View Resume <Icon name="upRight" size={18}/></a>
-    <a className="button outline" href={links.resume} download="Anup_Kumar_Singh_Resume.pdf"><Icon name="download" size={18}/>Download Resume</a>
-  </>
-}
 function Hero(){
   return <section className="hero" id="home">
     <div className="wrap intro">
@@ -80,7 +79,7 @@ function Hero(){
         <h1><small>Hi, I'm </small>Anup Kumar <br/><span>Singh.</span></h1>
         <h2>Mechanical Engineering <span>/</span> Robotics</h2>
         <p>I’m a student at Marwadi University. I use SolidWorks and PTC Creo to model mechanical parts and study how they move together in an assembly.</p>
-        <div className="actions"><a className="button primary" href="#projects">View Projects <Icon name="down" size={18}/></a><Resume/></div>
+        <div className="actions"><a className="button primary" href="#projects">View Projects <Icon name="down" size={18}/></a><a className="button outline" href={links.resume} download><Icon name="download" size={18}/>Download Resume</a></div>
         <div className="meta"><Socials/><span><Icon name="pin" size={17}/>Rajkot, Gujarat</span></div>
       </div>
       <Portrait/>
@@ -158,11 +157,6 @@ const skills=[
 ]
 function Background(){
   return <>
-    <section id="skills"><div className="wrap block split">
-      <Title label="Toolkit">Technical Skills</Title>
-      <div className="skillList">{skills.map(([icon,title,text])=>
-        <div key={icon}><Icon name={icon} size={26}/><div><h3>{title}</h3><p>{text}</p></div></div>)}</div>
-    </div></section>
     <section id="education" className="wrap block split">
       <Title label="Background">Education &amp; Experience</Title>
       <div className="timeline">
@@ -172,18 +166,22 @@ function Background(){
         <article><small>Languages</small><p>Hindi (fluent), English (intermediate), Gujarati (basic)</p></article>
       </div>
     </section>
+    <section id="skills"><div className="wrap block split">
+      <Title label="Toolkit">Technical Skills</Title>
+      <div className="skillList">{skills.map(([icon,title,text])=>
+        <div key={icon}><Icon name={icon} size={26}/><div><h3>{title}</h3><p>{text}</p></div></div>)}</div>
+    </div></section>
   </>
 }
 function App(){
+  if(['/admin','/admin/'].includes(location.pathname)) return <Suspense fallback={<p>Loading dashboard…</p>}><Admin/></Suspense>
   return <>
     <a className="skip" href="#main">Skip to main content</a>
     <Header/>
-    <main id="main" tabIndex={-1}><Hero/><About/><Projects/><CadGallery/><Background/></main>
+    <main id="main" tabIndex={-1}><Hero/><About/><Background/><Projects/><CadGallery/><Certificates/></main>
     <footer id="contact"><div className="wrap">
-      <Title label="Contact">Get in touch</Title>
-      <p>I’m looking for a CAD design internship where I can help turn 3D models into manufacturable robotic parts and assemblies.</p>
-      <a className="email" href={'mailto:'+links.email}>{links.email} <Icon name="upRight"/></a>
-      <div className="end"><strong>Anup Kumar Singh</strong><Socials/><a href="#home">Back to top <Icon name="up" size={17}/></a></div>
+      <Contact email={links.email}/>
+      <div className="end"><strong>Anup Kumar Singh</strong><Socials/><a className="owner-login" href="/admin">Owner Login</a><a href="#home">Back to top <Icon name="up" size={17}/></a></div>
     </div></footer>
   </>
 }

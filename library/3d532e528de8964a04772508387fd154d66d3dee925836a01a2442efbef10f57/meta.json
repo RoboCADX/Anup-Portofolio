@@ -6,5 +6,8 @@
   "title": "Cylindrical Sleeve",
   "size": 21972,
   "added": 1797623483664,
-  "hasPreview": true
+  "hasPreview": true,
+  "software": "SolidWorks 2026",
+  "description": "A hollow cylindrical component with a concentric bore.",
+  "download": true
 }

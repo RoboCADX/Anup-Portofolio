@@ -11,7 +11,7 @@ export default function StepViewer({model, onClose}){
     let active=true, renderer, observer, orbit, scene
     const request=new AbortController()
     const load=async()=>{
-      const response=await fetch('/cad/'+model.id+'/model.glb',{signal:request.signal})
+      const response=await fetch('/api/cad?action=mesh&id='+model.id,{signal:request.signal})
       if(!response.ok) throw Error('Model unavailable')
       const {scene:part}=await new GLTFLoader().parseAsync(await response.arrayBuffer(),'')
       if(!active) return
@@ -62,7 +62,12 @@ export default function StepViewer({model, onClose}){
       orbit?.dispose()
       controls.current=null
       scene?.traverse(object=>{
-        if(object.isMesh){object.geometry.dispose();object.material.dispose()}
+        if(!object.isMesh)return
+        object.geometry.dispose()
+        for(const material of [object.material].flat()){
+          for(const v of Object.values(material))if(v?.isTexture)v.dispose()
+          material.dispose()
+        }
       })
       renderer?.dispose()
     }
@@ -85,7 +90,7 @@ export default function StepViewer({model, onClose}){
         orbit.object.position.setFromSpherical(p.makeSafe())
         orbit.update()
       }}/>
-    {status!=='ready'&&<p role="status">{status==='loading'?'Loading 3D model…':'3D view unavailable. Use the preview or download the STEP file.'}</p>}
+    {status!=='ready'&&<p role="status">{status==='loading'?'Loading 3D model…':'3D view unavailable. Select Show preview to see the thumbnail.'}</p>}
     <div className="step-controls">
       <button onClick={onClose}>Show preview</button>
       {status==='ready'&&<button onClick={()=>controls.current?.reset()}>Reset view</button>}

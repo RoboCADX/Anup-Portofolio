@@ -6,5 +6,8 @@
   "title": "Coil Spring",
   "size": 184978,
   "added": 1797623483712,
-  "hasPreview": true
+  "hasPreview": true,
+  "software": "SolidWorks 2026",
+  "description": "Helical geometry showing the pitch and spacing of the coils.",
+  "download": true
 }

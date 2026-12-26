@@ -6,5 +6,8 @@
   "title": "Bevel Gear Pair",
   "size": 1674970,
   "added": 1797623483698,
-  "hasPreview": true
+  "hasPreview": true,
+  "software": "SolidWorks 2026",
+  "description": "Meshing bevel gears transfer rotation between intersecting shafts.",
+  "download": true
 }

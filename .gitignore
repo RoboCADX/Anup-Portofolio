@@ -10,6 +10,7 @@ coverage/
 # Personal environment, keys and local authentication
 .env
 .env.*
+!/.env.example
 *.local
 *.pem
 *.pfx
@@ -60,7 +61,8 @@ Thumbs.db
 *.STP
 *.step
 *.stp
-!static/cad/*/model.step
-!static/cad/*/model.stp
+!library/*/model.step
+!library/*/model.stp
+/library/*/model.glb
 
 /postcss.config.cjs

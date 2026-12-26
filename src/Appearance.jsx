@@ -1,4 +1,4 @@
-﻿import {useEffect, useRef, useState} from 'react'
+﻿import {useEffect, useLayoutEffect, useRef, useState} from 'react'
 
 const icons = {
   Light:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6 20 4',
@@ -20,7 +20,7 @@ export default function Appearance({closeNav}) {
   const ref=useRef(null)
   const toggle=useRef(null)
 
-  useEffect(()=>{
+  useLayoutEffect(()=>{
     const root=document.documentElement
     root.dataset.mode=mode
     root.dataset.color=color
@@ -39,7 +39,7 @@ export default function Appearance({closeNav}) {
   },[open])
 
   return <div className="appearance" ref={ref} onKeyDown={e=>{
-    if(e.key==='Escape'){setOpen(false);toggle.current.focus()}
+    if(e.key==='Escape'){setOpen(false);toggle.current.focus({preventScroll:true})}
   }}>
     <button className="theme-toggle" title="Change theme" aria-label="Change theme" aria-expanded={open}
       ref={toggle} onClick={()=>{closeNav();setOpen(!open)}}>

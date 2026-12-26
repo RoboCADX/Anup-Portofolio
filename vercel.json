@@ -8,25 +8,43 @@
     {
       "source": "/(.*)",
       "headers": [
-        {"key":"X-Content-Type-Options","value":"nosniff"},
-        {"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"},
-        {"key":"Permissions-Policy","value":"camera=(), microphone=(), geolocation=()"},
-        {"key":"Content-Security-Policy","value":"frame-ancestors 'none'; object-src 'none'; base-uri 'self'"}
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'"
+        }
       ]
     },
     {
-      "source": "/cad/:id/model.glb",
+      "source": "/admin",
       "headers": [
-        {"key":"Content-Type","value":"model/gltf-binary"},
-        {"key":"Cache-Control","value":"public, max-age=86400"}
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
       ]
-    },
+    }
+  ],
+  "functions": {
+    "api/cad.js": {
+      "includeFiles": "library/**"
+    }
+  },
+  "rewrites": [
     {
-      "source": "/cad/:id/model.:ext(step|stp)",
-      "headers": [
-        {"key":"Content-Type","value":"application/octet-stream"},
-        {"key":"Content-Disposition","value":"attachment"}
-      ]
+      "source": "/admin",
+      "destination": "/index.html"
     }
   ]
 }

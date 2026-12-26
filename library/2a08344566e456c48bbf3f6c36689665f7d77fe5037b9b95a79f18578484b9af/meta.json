@@ -6,5 +6,8 @@
   "title": "Leaf Spring",
   "size": 6043650,
   "added": 1797623483653,
-  "hasPreview": true
+  "hasPreview": true,
+  "software": "SolidWorks 2026",
+  "description": "A layered spring assembly that flexes under load.",
+  "download": true
 }

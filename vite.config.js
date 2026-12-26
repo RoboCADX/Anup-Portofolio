@@ -7,7 +7,10 @@ export default defineConfig({
   plugins: [react(), cadLibrary()],
   css: { postcss: { plugins: [] } },
   build: { chunkSizeWarningLimit: 650 },
-  server: { watch: { ignored: ['**/static/cad/**'] } },
+  server: {
+    fs:{deny:['.env','.env.*','*.{crt,pem}','**/.git/**','**/library/**','**/.local-tools/**','**/*.step','**/*.stp']},
+    watch:{ignored:['**/static/cad/**','**/library/**']}
+  },
   publicDir: 'static',
 })
 
