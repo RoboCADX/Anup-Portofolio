@@ -1,4 +1,4 @@
-import {useRef,useState} from 'react'
+import {useEffect,useRef,useState} from 'react'
 
 const nsdc='NSDC · Skill India Digital Hub'
 const certificates=[
@@ -16,7 +16,7 @@ const certificates=[
 export default function Certificates(){
   const dialog=useRef(null)
   const [current,setCurrent]=useState(null)
-  const [zoom,setZoom]=useState(false)
+
   return <section className="wrap block" id="certificates">
     <div className="heading"><div className="label">Training</div><h2>Certificates</h2></div>
     <div className="credentials">{certificates.map(item=>{
@@ -29,16 +29,54 @@ export default function Certificates(){
         <button aria-haspopup="dialog" onClick={()=>{setCurrent(item);dialog.current.showModal()}}>View Certificate <span aria-hidden="true">↗</span></button>
       </article>
     })}</div>
-    <dialog ref={dialog} className="certificate" aria-labelledby="document-title" onClose={()=>{setCurrent(null);setZoom(false)}}>
-      <button className="dismiss" aria-label="Close certificate" onClick={()=>dialog.current.close()}>×</button>
-      {current&&<>
-        <h3 id="document-title">{current[1]}</h3>
-        {navigator.pdfViewerEnabled&&innerWidth>760?
-          <iframe title={current[1]} src={'/certificates/'+current[0]+'.pdf#toolbar=0&view=Fit'}/>:
-          <div className="page-scroll"><button aria-label="Toggle magnification" aria-pressed={zoom} onClick={()=>setZoom(!zoom)}>
-            <img src={'/certificates/'+current[0]+'.jpg'} alt={current.slice(1).join(', ')}/>
-          </button></div>}
-      </>}
+    <dialog ref={dialog} className="certificate" aria-labelledby="document-title" onClose={()=>setCurrent(null)}>
+      {current&&<CertificateViewer item={current} close={()=>dialog.current.close()}/>}
     </dialog>
   </section>
+}
+
+function CertificateViewer({item,close}){
+  const viewer=useRef(null)
+  const [zoom,setZoom]=useState(100)
+  const [expanded,setExpanded]=useState(false)
+  const [ratio,setRatio]=useState(1.414)
+  const [failed,setFailed]=useState(false)
+  const path='/certificates/'+item[0]
+
+  useEffect(()=>{
+    const sync=()=>setExpanded(document.fullscreenElement===viewer.current)
+    document.addEventListener('fullscreenchange',sync)
+    return ()=>document.removeEventListener('fullscreenchange',sync)
+  },[])
+
+  async function toggleFullscreen(){
+    if(document.fullscreenElement===viewer.current){
+      await document.exitFullscreen()
+    }else if(expanded){
+      setExpanded(false)
+    }else{
+      setExpanded(true)
+      // Keep the viewport-sized layout when native fullscreen is unavailable.
+      if(document.fullscreenEnabled) await viewer.current.requestFullscreen().catch(()=>{})
+    }
+  }
+
+  return <div ref={viewer} className={'certificate-viewer'+(expanded?' expanded':'')}>
+    <button className="dismiss" aria-label="Close certificate" onClick={close}>&times;</button>
+    <h3 id="document-title">{item[1]}</h3>
+    <div className="certificate-tools">
+      <button aria-label="Zoom out" disabled={zoom<=50} onClick={()=>setZoom(zoom-25)}>&minus;</button>
+      <button aria-label="Reset zoom" onClick={()=>setZoom(100)}>{zoom}%</button>
+      <button aria-label="Zoom in" disabled={zoom>=400} onClick={()=>setZoom(zoom+25)}>+</button>
+      <button onClick={toggleFullscreen}>{expanded?'Exit fullscreen':'Fullscreen'}</button>
+      <a href={path+'.pdf'} download>Download PDF</a>
+      <a href={path+'.pdf'} target="_blank" rel="noopener noreferrer">Open in new tab &#8599;</a>
+    </div>
+    <div className="page-scroll" tabIndex={0}>
+      {failed?<p role="alert">Preview unavailable. Open or download the PDF above.</p>:
+        <img src={path+'.jpg'} alt={item.slice(1).join(', ')} onError={()=>setFailed(true)}
+          onLoad={({target})=>setRatio(target.naturalWidth/target.naturalHeight)}
+          style={{width:`min(${zoom}cqw, ${zoom*ratio}cqh)`}}/>}
+    </div>
+  </div>
 }
